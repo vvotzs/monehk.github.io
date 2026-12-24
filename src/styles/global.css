@@ -1,9 +1,9 @@
 /* =============================================================
-   MoneHK — corporate finance look. Mobile-first, system fonts, no external assets.
+   MoneHK — 私人銀行志 editorial look (rice-paper bg + ink pine + matte copper). Mobile-first, system fonts, no external assets.
    顏色全部由 site.config.mjs → THEME 經 src/lib/theme.mjs 注入 :root（見 BaseLayout）。
-   顏色角色（trust-blue-orange）：
-     --c-primary      頁頭／hero／表格標題列，配白字
-     --c-cta          全站唯一實色白字按鈕（.btn--cta）；:hover → --c-cta-hover；:active → --c-cta-active；:focus-visible → 3px 外框
+   顏色角色（monehk-private-bank）：
+     --c-primary      頁頭頂線／標題／表格標題列，配白字
+     --c-cta          全站唯一實色白字按鈕（.btn--cta，深銅 #8C5A0D）；:hover → --c-cta-hover；:active → --c-cta-active；:focus-visible → 3px 外框
      --c-deal-*       優惠／最低價／優惠碼框（.deal）
      --c-tag-*        限時／折扣標籤（.tag）
      --c-accent       只作細小非文字裝飾（圖示、底線、進度），唔放喺文字底
@@ -718,3 +718,67 @@ h1, h2, h3 { letter-spacing: 0; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 body > .site-header, body > .site-footer { flex: none; }
+
+/* =============================================================
+   Theme pass (2026-12-24): 私人銀行志 — 冷宣紙紙感淺底 + 墨松綠 + 啞光銅金
+   砍掉實心深藍 Hero：#F7F8F6 冷宣紙底、細線分割 Editorial 排版；
+   銅金 #B7791F 只作裝飾（角標／描邊／底線），細字與 CTA 用深銅 #8C5A0D（白字 5.86:1）。
+   ============================================================= */
+:root {
+  --c-ink: #1A211C;
+  --c-meta: #56635C;
+  --c-badge: rgba(27, 67, 50, .96);
+  --c-badge-hover: #8C5A0D;
+}
+
+.btn--ghost { background: transparent; color: var(--c-primary); border-color: var(--c-primary-line); }
+.btn--ghost:hover { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-primary); }
+.btn--ghost:focus-visible { outline-color: var(--c-primary); }
+
+.hero { background: var(--c-bg); color: var(--c-text); border-bottom: 1px solid var(--c-line); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(560px 240px at 100% 0%, rgba(183, 121, 31, .10), transparent 70%),
+    radial-gradient(380px 190px at 0% 100%, rgba(27, 67, 50, .06), transparent 72%);
+}
+.hero::after { content: none; }
+.hero .wrap { position: relative; z-index: 1; padding-top: 20px; padding-bottom: 20px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.hero-main { min-width: 0; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--c-primary); }
+.hero-eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--c-accent); }
+.hero h1 { color: var(--c-ink); font-family: var(--font-display); font-size: 23px; line-height: 1.32; margin: 0 0 8px; font-weight: 800; max-width: 720px; }
+.hero-line { display: block; }
+.hero-line + .hero-line { color: var(--c-primary); }
+.hero-sub { margin: 0 0 12px; color: var(--c-meta); font-size: 13.5px; line-height: 1.65; max-width: 620px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-actions .btn { min-height: 38px; padding: 0 15px; font-size: 14px; }
+.hero-note { margin: 0; padding-left: 12px; border-left: 2px solid var(--c-accent); font-size: 11.5px; line-height: 1.55; color: var(--c-meta); }
+@media (min-width: 640px) {
+  .hero .wrap { padding-top: 34px; padding-bottom: 30px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: end; }
+  .hero-eyebrow { font-size: 12.5px; margin-bottom: 10px; }
+  .hero h1 { font-size: 34px; margin-bottom: 10px; }
+  .hero-sub { font-size: 15px; margin-bottom: 16px; display: block; -webkit-line-clamp: unset; }
+  .hero-actions .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+  .hero-note { font-size: 12px; }
+}
+@media (min-width: 1080px) {
+  .hero .wrap { padding-top: 44px; padding-bottom: 40px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; }
+  .hero h1 { font-size: 42px; }
+  .hero-sub { font-size: 16px; max-width: 640px; }
+}
+
+/* Paper headers + editorial section marker */
+.page-hero, .article-top { background: var(--c-bg); }
+.section-head { border-bottom: 1px solid var(--c-line); padding-bottom: 10px; }
+.section-head h2 { display: inline-flex; align-items: center; gap: 9px; }
+.section-head h2::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--c-accent); }
+.card-badge { background: var(--c-badge); }
+.card-badge:hover { background: var(--c-badge-hover); }
+
+/* Footer newsletter sits on light paper: reset link/text colors so AA holds */
+.footer-nl { color: var(--c-text); }
+.footer-nl a { color: var(--c-primary); }
+.footer-nl a:hover { color: var(--c-primary-2); }

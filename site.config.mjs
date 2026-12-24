@@ -152,9 +152,23 @@ export const THEMES = {
     accentInk: '#C2410C', success: '#10B981', successInk: '#047857',
     cta: '#C2410C', ctaHover: '#9A3412', ctaActive: '#7C2D12',
     dealBg: '#ECFDF5', dealFg: '#047857', dealBorder: '#A7F3D0', tagBg: '#FEF3C7', tagFg: '#92400E' },
+  // 7：私人銀行志（2026-12-24 全站改版，用戶拍板「都改」）— 冷宣紙底 + 墨松綠 + 啞光銅金：
+  //    primary #1B4332 = 墨松綠（白字 11.08:1、宣紙底 10.40:1）；頁頭頂線、H1/H2、連結、表格標題列
+  //    accent #B7791F = 啞光銅金，只作角標／描邊／裝飾（宣紙底 3.42:1，唔可以放細字或白字）
+  //    accentInk #8C5A0D = 細字用深銅（白底 5.86:1、宣紙底 5.50:1）；cta 亦用呢個深銅（白字 5.86:1）
+  //    bg #F7F8F6 = 冷宣紙白；text #1F2A24 = 深松墨（13.93:1）
+  'monehk-private-bank': {
+    label: '7 私人銀行志・墨松綠',
+    primary: '#1B4332', accent: '#B7791F', bg: '#F7F8F6', alt: '#EEF1ED',
+    text: '#1F2A24', muted: '#56635C',
+    accentInk: '#8C5A0D', success: '#2E8A63', successInk: '#1B4332',
+    cta: '#8C5A0D', ctaHover: '#734A0A', ctaActive: '#5C3B08',
+    dealBg: '#ECF3EE', dealFg: '#1B4332', dealBorder: '#C5D8CC',
+    tagBg: '#F7EBD8', tagFg: '#8C5A0D',
+  },
 };
-// 現用主題（Harold 2026-12-23 最終揀 6 trust-blue-orange；之前試過 4 burgundy-stone）。build 時可用環境變數 MONEHK_THEME 臨時覆蓋（只供預覽截圖）。
-export const THEME = 'trust-blue-orange';
+// 現用主題（2026-12-24 全站改版：私人銀行志 7 monehk-private-bank；舊 6 trust-blue-orange 保留供預覽）。build 時可用環境變數 MONEHK_THEME 臨時覆蓋（只供預覽截圖）。
+export const THEME = 'monehk-private-bank';
 
 // =============================================================
 //  電郵訂閱（Newsletter）

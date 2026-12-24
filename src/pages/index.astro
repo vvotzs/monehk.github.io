@@ -37,13 +37,15 @@ const jsonLd = [
 ---
 <BaseLayout title={`${SITE.name}｜${SITE.tagline}`} rawTitle jsonLd={jsonLd} footerNewsletter={!nl}>
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      {h.eyebrow && <p class="hero-eyebrow">{h.eyebrow}</p>}
-      <h1 id="hero-h">{h.title.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
-      {h.sub && <p class="hero-sub">{h.sub}</p>}
-      <div class="hero-actions">
-        {h.primary && <a class="btn btn--cta" href={h.primary.href}>{h.primary.label}</a>}
-        {h.secondary && <a class="btn btn--ghost" href={h.secondary.href}>{h.secondary.label}</a>}
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        {h.eyebrow && <p class="hero-eyebrow">{h.eyebrow}</p>}
+        <h1 id="hero-h">{h.title.map((line) => <span class="hero-line">{line}</span>)}</h1>
+        {h.sub && <p class="hero-sub">{h.sub}</p>}
+        <div class="hero-actions">
+          {h.primary && <a class="btn btn--cta" href={h.primary.href}>{h.primary.label}</a>}
+          {h.secondary && <a class="btn btn--ghost" href={h.secondary.href}>{h.secondary.label}</a>}
+        </div>
       </div>
       {h.note && <p class="hero-note">{h.note}</p>}
     </div>

@@ -78,8 +78,8 @@ scripts/check-content.mjs  文章質素檢查
 - 唔好自己作一個 publisher ID。
 
 ## 配色主題（THEME）
-- `site.config.mjs` → `THEMES` 有 6 個預設：`navy-gold`、`forest-champagne`、`midnight-teal`、`burgundy-stone`、`graphite-amber`、`trust-blue-orange`。
-- **現用 `THEME = 'trust-blue-orange'`**（Harold 2026-12-23 揀定）。改呢一個字就換晒全站顏色；預覽其他主題可以 `MONEHK_THEME=navy-gold npm run build`（唔使改檔）。
+- `site.config.mjs` → `THEMES` 有 7 個預設：`navy-gold`、`forest-champagne`、`midnight-teal`、`burgundy-stone`、`graphite-amber`、`trust-blue-orange`、`monehk-private-bank`。
+- **現用 `THEME = 'monehk-private-bank'`**（2026-12-24 全站改版：私人銀行志風格 — 冷宣紙白 `#F7F8F6` + 墨松綠 `#1B4332` + 啞光銅金 `#B7791F`（只作裝飾；細字／CTA 用深銅 `#8C5A0D`））。首頁 Hero 已由深藍實心塊改為紙感淺底 + 細線分割 Editorial 排版。改呢一個字就換晒全站顏色；預覽其他主題可以 `MONEHK_THEME=navy-gold npm run build`（唔使改檔）。
 - `src/lib/theme.mjs` 會喺 build 時注入 `:root` CSS 變數，並自動調深 accent／muted 等到 WCAG AA（4.5:1）。用 `node -e "import('./src/lib/theme.mjs').then(m=>console.table(m.themeReport()))"` 睇每個主題嘅對比度。
 - **trust-blue-orange 顏色角色（唔好亂用）**：
 
